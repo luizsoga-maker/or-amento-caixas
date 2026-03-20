@@ -25,7 +25,6 @@ html, body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: v
 .page-header h1 span { color: var(--orange); }
 .page-header p { font-size: 13px; color: var(--ink3); margin-top: 0.35rem; line-height: 1.6; }
 
-/* ── SELETOR TIPO ── */
 .type-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.25rem; }
 .type-pill { background: var(--white); border: 2px solid var(--line); border-radius: var(--radius); padding: 1rem 1.25rem; cursor: pointer; transition: all 0.18s; display: flex; align-items: center; gap: 0.9rem; }
 .type-pill:hover { border-color: var(--orange-dk); }
@@ -34,7 +33,6 @@ html, body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: v
 .tp-name { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 800; text-transform: uppercase; color: var(--ink); line-height: 1; margin-bottom: 2px; }
 .tp-desc { font-size: 11px; color: var(--ink3); line-height: 1.4; }
 
-/* ── FORM ── */
 .form-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; margin-bottom: 1.25rem; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
 .section-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--orange); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
 .section-label::after { content: ''; flex: 1; height: 1px; background: var(--line2); }
@@ -54,35 +52,42 @@ html, body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: v
 .unit { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; color: var(--ink3); padding: 0 0.7rem 0 0; white-space: nowrap; }
 .divider { border: none; border-top: 1px solid var(--line2); margin: 1.25rem 0; }
 
-.mat-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 1.25rem; }
-@media (max-width: 480px) { .mat-group { grid-template-columns: 1fr 1fr; } }
-.mat-pill { background: var(--bg); border: 1.5px solid var(--line); border-radius: 7px; padding: 11px 8px 9px; cursor: pointer; text-align: center; transition: all 0.18s; }
-.mat-pill:hover { border-color: var(--orange-dk); }
-.mat-pill.active { border-color: var(--orange); background: var(--orange-lt); }
-.mat-pill .mp-name { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 1px; }
-.mat-pill .mp-esp { font-size: 10px; color: var(--ink3); margin-bottom: 7px; }
-.mat-pill select { width: 100%; background: var(--white); border: 1px solid var(--line); border-radius: 4px; padding: 4px; font-size: 11px; font-family: 'DM Sans', sans-serif; color: var(--ink2); cursor: pointer; outline: none; }
-.mat-pill select:focus { border-color: var(--orange); }
+.onda-tabs { display: flex; gap: 6px; margin-bottom: 1rem; }
+.onda-tab { flex: 1; background: var(--bg); border: 1.5px solid var(--line); border-radius: 7px; padding: 9px 6px; cursor: pointer; text-align: center; transition: all 0.18s; }
+.onda-tab:hover { border-color: var(--orange-dk); }
+.onda-tab.active { border-color: var(--orange); background: var(--orange-lt); }
+.ot-name { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 800; color: var(--ink); line-height: 1; margin-bottom: 2px; }
+.ot-esp { font-size: 10px; color: var(--ink3); }
+
+.qual-select-wrap { display: flex; flex-direction: column; gap: 5px; margin-bottom: 1rem; }
+.qual-select-wrap label { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink2); }
+.qual-select-wrap select { width: 100%; background: var(--bg); border: 1.5px solid var(--line); border-radius: 7px; padding: 0.6rem 2.2rem 0.6rem 0.8rem; font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); outline: none; cursor: pointer; transition: border-color 0.18s; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.qual-select-wrap select:focus { border-color: var(--orange); background-color: #fff; }
+
+/* ── PROD STRIP ── */
+.prod-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1.5px solid var(--line); border-radius: 7px; overflow: hidden; margin-bottom: 1.25rem; }
+.ps-item { background: var(--bg); padding: 0.7rem 0.5rem; text-align: center; }
+.ps-item.hi { background: var(--orange-lt); }
+.ps-label { font-family: 'Barlow Condensed', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink3); margin-bottom: 3px; }
+.ps-val { font-family: 'Barlow Condensed', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--ink); line-height: 1; }
+.ps-item.hi .ps-val { color: var(--orange-dk); }
+.ps-unit { font-size: 10px; color: var(--ink3); }
 
 .uso-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 1.25rem; }
 @media (max-width: 480px) { .uso-group { grid-template-columns: 1fr 1fr; } }
 .uso-pill { background: var(--bg); border: 1.5px solid var(--line); border-radius: 7px; padding: 10px 6px; cursor: pointer; text-align: center; transition: all 0.18s; }
 .uso-pill:hover { border-color: var(--orange-dk); }
 .uso-pill.active { border-color: var(--orange); background: var(--orange-lt); }
-.uso-pill .up-icon { font-size: 20px; margin-bottom: 4px; }
-.uso-pill .up-name { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.04em; }
-.uso-pill .up-fator { font-size: 10px; color: var(--ink3); }
+.up-icon { font-size: 20px; margin-bottom: 4px; }
+.up-name { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.04em; }
+.up-fator { font-size: 10px; color: var(--ink3); }
 
-.tip { background: var(--orange-lt); border: 1px solid #F5D4A8; border-left: 3px solid var(--orange); border-radius: 0 6px 6px 0; padding: 0.65rem 0.9rem; margin-bottom: 1.1rem; font-size: 12px; color: var(--ink2); line-height: 1.65; }
-.tip b { color: var(--orange-dk); }
+.section-stack.hidden { display: none; }
 
 .btn { width: 100%; background: linear-gradient(135deg, var(--orange-dk), var(--orange)); border: none; border-radius: 7px; padding: 0.85rem; font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; cursor: pointer; transition: opacity 0.15s; box-shadow: 0 2px 8px rgba(199,106,0,0.25); }
 .btn:hover { opacity: 0.9; }
 .viz { display: flex; justify-content: center; padding: 0.9rem 0 0.1rem; }
 
-.section-stack.hidden { display: none; }
-
-/* ── RESULTADO ── */
 .result-block { display: none; }
 .result-block.visible { display: block; animation: fadeUp 0.35s ease; }
 @keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
@@ -95,7 +100,7 @@ html, body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: v
 .quote-badge { background: var(--orange-lt); border: 1px solid #F0C080; border-radius: 20px; padding: 4px 14px; font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--orange-dk); white-space: nowrap; align-self: flex-start; }
 
 .price-band { background: linear-gradient(135deg, var(--orange-dk), var(--orange)); padding: 1.5rem 1.75rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1px; }
-.pb-label { font-family: 'DM Sans', sans-serif; font-size: 11px; color: rgba(255,255,255,0.65); margin-bottom: 4px; letter-spacing: 0.05em; text-transform: uppercase; }
+.pb-label { font-size: 11px; color: rgba(255,255,255,0.65); margin-bottom: 4px; letter-spacing: 0.05em; text-transform: uppercase; }
 .pb-val { font-family: 'Barlow Condensed', sans-serif; font-size: 3rem; font-weight: 900; color: #fff; line-height: 1; }
 .pb-sub { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 4px; }
 
@@ -120,7 +125,7 @@ html, body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: v
 .stack-card { background: var(--white); border: 1px solid var(--line); border-top: none; padding: 1.25rem 1.75rem; }
 .stack-inner { display: flex; align-items: flex-end; gap: 2rem; }
 .stack-col { display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; }
-.stack-info { display: flex; flex-direction: column; gap: 0.75rem; justify-content: flex-end; padding-bottom: 0.5rem; }
+.stack-info { display: flex; flex-direction: column; gap: 0.75rem; padding-bottom: 0.5rem; }
 .si-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink3); }
 .si-val { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--ink); line-height: 1.1; }
 
@@ -139,29 +144,22 @@ html, body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: v
   <div class="page-header">
     <div class="header-line"></div>
     <h1>Simulador de <span>Embalagens</span></h1>
-    <p>Selecione o tipo de caixa, informe as dimensões e gere um orçamento estimado.</p>
+    <p>Selecione o tipo de caixa, o material e informe as dimensões para gerar um orçamento estimado.</p>
   </div>
 
-  <!-- SELETOR -->
   <div class="type-selector">
     <div class="type-pill active" id="pill-comum" onclick="setTipo('comum')">
       <div class="tp-icon">📦</div>
-      <div>
-        <div class="tp-name">Caixa Comum</div>
-        <div class="tp-desc">Tampa e fundo regulares</div>
-      </div>
+      <div><div class="tp-name">Caixa Comum</div><div class="tp-desc">Tampa e fundo regulares</div></div>
     </div>
     <div class="type-pill" id="pill-lagosta" onclick="setTipo('lagosta')">
       <div class="tp-icon">📫</div>
-      <div>
-        <div class="tp-name">Caixa Lagosta</div>
-        <div class="tp-desc">Tampa integrada · Sedex / e-commerce</div>
-      </div>
+      <div><div class="tp-name">Caixa Lagosta</div><div class="tp-desc">Tampa integrada · Sedex / e-commerce</div></div>
     </div>
   </div>
 
-  <!-- FORM -->
   <div class="form-card">
+
     <div class="section-label">Dimensões internas</div>
     <div class="g3">
       <div class="field">
@@ -180,30 +178,40 @@ html, body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: v
 
     <div class="divider"></div>
     <div class="section-label">Material do papelão</div>
-    <div class="tip"><b>Identifique a onda:</b>&nbsp; Onda B = 2,4–3,0 mm &nbsp;·&nbsp; Onda C = 3,5–4,1 mm &nbsp;·&nbsp; Onda BC = 5,7–6,3 mm</div>
-    <div class="mat-group">
-      <div class="mat-pill active" data-onda="B" data-ecm="6" onclick="selMat(this)">
-        <div class="mp-name">Onda B</div><div class="mp-esp">2,4 – 3,0 mm</div>
-        <select id="ecmB" onclick="event.stopPropagation()" onchange="syncECM('B',this.value)">
-          <option value="4">ECM 4 kgf/cm</option><option value="5">ECM 5 kgf/cm</option>
-          <option value="6" selected>ECM 6 kgf/cm</option><option value="7">ECM 7 kgf/cm</option><option value="8">ECM 8 kgf/cm</option>
-        </select>
+
+    <div class="onda-tabs">
+      <div class="onda-tab active" data-onda="B" onclick="setOnda('B')">
+        <div class="ot-name">Onda B</div><div class="ot-esp">Pardo</div>
       </div>
-      <div class="mat-pill" data-onda="C" data-ecm="6" onclick="selMat(this)">
-        <div class="mp-name">Onda C</div><div class="mp-esp">3,5 – 4,1 mm</div>
-        <select id="ecmC" onclick="event.stopPropagation()" onchange="syncECM('C',this.value)">
-          <option value="4">ECM 4 kgf/cm</option><option value="5">ECM 5 kgf/cm</option>
-          <option value="6" selected>ECM 6 kgf/cm</option><option value="7">ECM 7 kgf/cm</option><option value="8">ECM 8 kgf/cm</option>
-        </select>
+      <div class="onda-tab" data-onda="C" onclick="setOnda('C')">
+        <div class="ot-name">Onda C</div><div class="ot-esp">Pardo</div>
       </div>
-      <div class="mat-pill" data-onda="BC" data-ecm="8" onclick="selMat(this)">
-        <div class="mp-name">Onda BC</div><div class="mp-esp">5,7 – 6,3 mm</div>
-        <select id="ecmBC" onclick="event.stopPropagation()" onchange="syncECM('BC',this.value)">
-          <option value="6">ECM 6 kgf/cm</option><option value="7">ECM 7 kgf/cm</option>
-          <option value="8" selected>ECM 8 kgf/cm</option><option value="9">ECM 9 kgf/cm</option>
-          <option value="10">ECM 10 kgf/cm</option><option value="12">ECM 12 kgf/cm</option>
-          <option value="14">ECM 14 kgf/cm</option><option value="16">ECM 16 kgf/cm</option>
-        </select>
+      <div class="onda-tab" data-onda="BB" onclick="setOnda('BB')">
+        <div class="ot-name">Onda BB</div><div class="ot-esp">Pardo</div>
+      </div>
+    </div>
+
+    <div class="qual-select-wrap">
+      <label for="qualSelect">Qualidade</label>
+      <select id="qualSelect" onchange="onQualChange()"></select>
+    </div>
+
+    <!-- Strip: Coluna | Gramatura | Preço/kg -->
+    <div class="prod-strip">
+      <div class="ps-item hi">
+        <div class="ps-label">Coluna</div>
+        <div class="ps-val" id="ps-col">—</div>
+        <div class="ps-unit">kgf/cm</div>
+      </div>
+      <div class="ps-item">
+        <div class="ps-label">Gramatura</div>
+        <div class="ps-val" id="ps-gram">—</div>
+        <div class="ps-unit">g/m²</div>
+      </div>
+      <div class="ps-item">
+        <div class="ps-label">Preço venda</div>
+        <div class="ps-val" id="ps-pkg">—</div>
+        <div class="ps-unit">R$/kg</div>
       </div>
     </div>
 
@@ -310,175 +318,267 @@ html, body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: v
 
 </div>
 <script>
-  var PKG=12.36, GRAM=380, PEDMIN=300, MK=5;
-  var ESP={ B:0.27, C:0.38, BC:0.60 };
-  // Compensação caixa lagosta por onda (mm adicionados à chapa)
-  // Fórmula: chapa_comp = C+L+A+20+comp_onda | chapa_larg = 2L+A+25+comp_onda
-  var COMP_LAG={ B:0, C:4, BC:7 };
-  var onda='B', ecm=6, fator=0.60, fatoNome='Mercado interno', tipo='comum';
+/* ══════════════════════════════════════════════
+   DADOS — Pardo B, C, BB (Artivinco Out/2024)
+   col  = Coluna kgf/cm (min) → ECM na fórmula McKee
+   gram = Gramatura g/m²
+   pkg  = Preço de venda R$/kg
+══════════════════════════════════════════════ */
+var PKG_VENDA = 14.36;
 
-  function setTipo(t) {
-    tipo=t;
-    document.getElementById('pill-comum').classList.toggle('active', t==='comum');
-    document.getElementById('pill-lagosta').classList.toggle('active', t==='lagosta');
-    document.getElementById('sectionStack').classList.toggle('hidden', t==='lagosta');
-    document.getElementById('resultBlock').classList.remove('visible');
+var PRODUTOS = {
+  B: [
+    { code:'MM.B35',    col:3.5, gram:341 },
+    { code:'CRM.B40',   col:4.0, gram:351 },
+    { code:'TLTL.B45',  col:4.5, gram:381 },
+    { code:'CRM.B50',   col:5.0, gram:377 },
+    { code:'TLTL.B55',  col:5.5, gram:407 },
+    { code:'TLTL.B60',  col:6.0, gram:437 },
+    { code:'TLTL.B65',  col:6.5, gram:467 },
+    { code:'TLTL.B70',  col:7.0, gram:507 },
+    { code:'TLTL.B80',  col:8.0, gram:587 },
+  ],
+  C: [
+    { code:'CRM.C40',   col:4.0, gram:360 },
+    { code:'TLTL.C45',  col:4.5, gram:390 },
+    { code:'CRM.C50',   col:5.0, gram:388 },
+    { code:'TLTL.C55',  col:5.5, gram:418 },
+    { code:'TLTL.C60',  col:6.0, gram:448 },
+    { code:'TLTL.C65',  col:6.5, gram:478 },
+    { code:'TLTL.C70',  col:7.0, gram:520 },
+    { code:'TLTL.C80',  col:8.0, gram:600 },
+  ],
+  BB: [
+    { code:'CRM.BB65',  col:6.5, gram:592 },
+    { code:'CRM.BB75',  col:7.5, gram:644 },
+    { code:'TLTL.BB85', col:8.5, gram:694 },
+    { code:'TLTL.BB95', col:9.5, gram:754 },
+  ]
+};
+
+/* Espessura física por onda (cm) — usada na fórmula McKee */
+var ESP_CM = { B:0.27, C:0.38, BB:0.60 };
+
+/* Compensação chapa lagosta por onda (mm) */
+var COMP_LAG = { B:0, C:4, BB:7 };
+
+var PEDMIN = 300, MK = 5;
+var ondaAtual = 'B', prodAtual = null;
+var fator = 0.60, fatoNome = 'Mercado interno', tipo = 'comum';
+
+function setTipo(t) {
+  tipo = t;
+  document.getElementById('pill-comum').classList.toggle('active', t==='comum');
+  document.getElementById('pill-lagosta').classList.toggle('active', t==='lagosta');
+  document.getElementById('sectionStack').classList.toggle('hidden', t==='lagosta');
+  document.getElementById('resultBlock').classList.remove('visible');
+
+  // Lagosta: só Onda B disponível
+  document.querySelectorAll('.onda-tab').forEach(function(el) {
+    var onda = el.dataset.onda;
+    el.style.display = (t === 'lagosta' && onda !== 'B') ? 'none' : '';
+  });
+  if (t === 'lagosta' && ondaAtual !== 'B') {
+    setOnda('B');
   }
-  function selMat(el) {
-    document.querySelectorAll('.mat-pill').forEach(function(e){ e.classList.remove('active'); });
-    el.classList.add('active'); onda=el.dataset.onda; ecm=parseFloat(el.dataset.ecm);
+}
+
+function setOnda(o) {
+  ondaAtual = o;
+  document.querySelectorAll('.onda-tab').forEach(function(el){
+    el.classList.toggle('active', el.dataset.onda === o);
+  });
+  populateSelect();
+}
+
+function populateSelect() {
+  var sel = document.getElementById('qualSelect');
+  sel.innerHTML = '';
+  PRODUTOS[ondaAtual].forEach(function(p) {
+    var opt = document.createElement('option');
+    opt.value = p.code;
+    /* label: Qualidade · Coluna kgf/cm · Gramatura g/m² */
+    opt.textContent = p.code + '   ·   col ' + p.col.toFixed(1) + ' kgf/cm   ·   ' + p.gram + ' g/m²';
+    sel.appendChild(opt);
+  });
+  onQualChange();
+}
+
+function onQualChange() {
+  var code = document.getElementById('qualSelect').value;
+  PRODUTOS[ondaAtual].forEach(function(p){ if (p.code === code) prodAtual = p; });
+  if (!prodAtual) return;
+  document.getElementById('ps-col').textContent  = prodAtual.col.toFixed(1);
+  document.getElementById('ps-gram').textContent = prodAtual.gram;
+  document.getElementById('ps-pkg').textContent  = PKG_VENDA.toFixed(2).replace('.', ',');
+}
+
+function selUso(el) {
+  document.querySelectorAll('.uso-pill').forEach(function(e){ e.classList.remove('active'); });
+  el.classList.add('active');
+  fator = parseFloat(el.dataset.fator);
+  fatoNome = el.querySelector('.up-name').textContent;
+}
+
+function brl(v) { return 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+
+function calcular() {
+  if (!prodAtual) { alert('Selecione uma qualidade.'); return; }
+  var C = parseFloat(document.getElementById('comp').value);
+  var L = parseFloat(document.getElementById('larg').value);
+  var A = parseFloat(document.getElementById('alt').value);
+  if (!C||!L||!A||C<=0||L<=0||A<=0) { alert('Preencha comprimento, largura e altura.'); return; }
+
+  var p = prodAtual;
+  var area, peso, preco, qtd, total;
+
+  if (tipo === 'lagosta') {
+    var cmp = COMP_LAG[ondaAtual] || 0;
+    var cc = C + L + A + 20 + cmp, lc = 2*L + A + 25 + cmp;
+    area = (cc * lc) / 1000000;
+  } else {
+    var Cc = (C+L)*2 + 30 + 32, Lc = A + L + 10;
+    area = (Cc * Lc) / 1000000;
   }
-  function syncECM(o,v) {
-    document.querySelector('[data-onda="'+o+'"]').dataset.ecm=v;
-    if(onda===o) ecm=parseFloat(v);
-  }
-  function selUso(el) {
-    document.querySelectorAll('.uso-pill').forEach(function(e){ e.classList.remove('active'); });
-    el.classList.add('active'); fator=parseFloat(el.dataset.fator);
-    fatoNome=el.querySelector('.up-name').textContent;
-  }
-  function brl(v){ return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
 
-  function calcular() {
-    var C=parseFloat(document.getElementById('comp').value);
-    var L=parseFloat(document.getElementById('larg').value);
-    var A=parseFloat(document.getElementById('alt').value);
-    if(!C||!L||!A||C<=0||L<=0||A<=0){ alert('Preencha comprimento, largura e altura.'); return; }
+  peso  = area * (p.gram / 1000);
+  preco = peso * PKG_VENDA * (tipo === 'comum' ? (1 + MK/100) : 1);
+  qtd   = Math.floor(PEDMIN / peso);
+  total = qtd * preco;
 
-    var area, peso, preco, qtd, total;
+  /* ── Empilhamento (caixa comum + peso informado) ── */
+  var P   = parseFloat(document.getElementById('peso').value);
+  var amv = document.getElementById('altMax').value;
+  var altMax = amv ? parseFloat(amv) : null;
+  var bct=null, carga=null, nStack=null, altTot=null, perim=null, nSL=null;
+  var temEmp = tipo==='comum' && P && P > 0;
 
-    if(tipo==='lagosta') {
-      var cmp=COMP_LAG[onda];
-      var cc=C+L+A+20+cmp, lc=2*L+A+25+cmp;
-      area=(cc*lc)/1000000; peso=area*(GRAM/1000);
-      preco=peso*PKG; qtd=Math.floor(PEDMIN/peso); total=qtd*preco;
-    } else {
-      var Cc=(C+L)*2+30+32, Lc=A+L+10;
-      area=(Cc*Lc)/1000000; peso=area*(GRAM/1000);
-      preco=peso*PKG*(1+MK/100); qtd=Math.floor(PEDMIN/peso); total=qtd*preco;
-    }
-
-    // Empilhamento só para caixa comum
-    var P=parseFloat(document.getElementById('peso').value);
-    var amv=document.getElementById('altMax').value;
-    var altMax=amv?parseFloat(amv):null;
-    var bct=null,carga=null,nStack=null,altTot=null,perim=null,nSL=null;
-
-    if(tipo==='comum'&&P&&P>0) {
-      var Ccm=C/10,Lcm=L/10,Acm=A/10;
-      perim=2*(Ccm+Lcm);
-      bct=5.876*ecm*Math.sqrt(ESP[onda]*perim);
-      carga=bct*fator;
-      nStack=Math.floor(carga/P); if(nStack<1)nStack=1; nSL=nStack;
-      altTot=nStack*Acm;
-      if(altMax&&altTot>altMax){
-        nStack=Math.floor(altMax/Acm); if(nStack<1)nStack=1;
-        altTot=nStack*Acm;
-        document.getElementById('warnTxt').textContent='Empilhamento limitado pela altura máxima de '+altMax+' cm. Sem essa restrição o material suportaria '+nSL+' caixas.';
-        document.getElementById('warnBox').classList.add('visible');
-      } else { document.getElementById('warnBox').classList.remove('visible'); }
+  if (temEmp) {
+    var Ccm=C/10, Lcm=L/10, Acm=A/10;
+    var espCm = ESP_CM[ondaAtual];
+    perim  = 2*(Ccm+Lcm);
+    bct    = 5.876 * p.col * Math.sqrt(espCm * perim);
+    carga  = bct * fator;
+    nStack = Math.floor(carga / P); if (nStack < 1) nStack = 1; nSL = nStack;
+    altTot = nStack * Acm;
+    if (altMax && altTot > altMax) {
+      nStack = Math.floor(altMax / Acm); if (nStack < 1) nStack = 1;
+      altTot = nStack * Acm;
+      document.getElementById('warnTxt').textContent =
+        'Empilhamento limitado pela altura máxima de ' + altMax + ' cm. Sem essa restrição o material suportaria ' + nSL + ' caixas.';
+      document.getElementById('warnBox').classList.add('visible');
     } else { document.getElementById('warnBox').classList.remove('visible'); }
+  } else { document.getElementById('warnBox').classList.remove('visible'); }
 
-    // Header
-    document.getElementById('q-dims').textContent=C+'×'+L+'×'+A+' mm';
-    document.getElementById('q-tipo').textContent=tipo==='lagosta'?'Caixa Lagosta / Sedex':'Caixa Comum';
-    var now=new Date();
-    document.getElementById('q-date').textContent=now.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+  /* ── Cabeçalho ── */
+  document.getElementById('q-dims').textContent = C+'×'+L+'×'+A+' mm';
+  document.getElementById('q-tipo').textContent =
+    (tipo==='lagosta' ? 'Caixa Lagosta / Sedex' : 'Caixa Comum') + ' · ' + p.code;
+  var now = new Date();
+  document.getElementById('q-date').textContent =
+    now.toLocaleDateString('pt-BR', {day:'2-digit', month:'long', year:'numeric'});
 
-    // Preço
-    document.getElementById('r-unit').textContent=brl(preco);
-    document.getElementById('r-qtd').textContent=qtd.toLocaleString('pt-BR');
-    document.getElementById('r-total').textContent=brl(total);
-    document.getElementById('r-mat').textContent='Onda '+onda;
-    document.getElementById('r-mat-sub').textContent=(ESP[onda]*10).toFixed(1)+' mm · ECM '+ecm+' kgf/cm';
+  /* ── Preço ── */
+  document.getElementById('r-unit').textContent  = brl(preco);
+  document.getElementById('r-qtd').textContent   = qtd.toLocaleString('pt-BR');
+  document.getElementById('r-total').textContent = brl(total);
+  document.getElementById('r-mat').textContent   = p.code;
+  document.getElementById('r-mat-sub').textContent =
+    'col ' + p.col.toFixed(1) + ' kgf/cm · ' + p.gram + ' g/m²';
 
-    // Specs
-    var sg=document.getElementById('specsGrid'); sg.innerHTML='';
-    var specs=[];
-    if(tipo==='lagosta'){
-      var cmp2=COMP_LAG[onda], cc2=C+L+A+20+cmp2, lc2=2*L+A+25+cmp2;
-      specs=[
-        ['Comprimento da chapa', cc2+' mm','',''],
-        ['Largura da chapa',     lc2+' mm','',''],
-        ['Área da chapa',        (area*10000).toFixed(1)+' cm²','',''],
-        ['Peso por unidade',     (peso*1000).toFixed(1)+' g','',''],
-      ];
-      document.getElementById('stackCard').style.display='none';
-      document.getElementById('qfTxt').innerHTML='Valores <strong>estimados</strong> com base nas dimensões informadas. O preço final pode variar conforme acabamento e condições comerciais.';
-    } else if(bct!==null){
-      specs=[
-        ['Resistência BCT',       bct.toFixed(1),'orange','kgf (força de compressão)'],
-        ['Carga máx. suportada',  carga.toFixed(1),'','kgf no fator de uso selecionado'],
-        ['Empilhamento máximo',   nStack+'','green','caixas empilhadas'],
-        ['Altura total da pilha', altTot.toFixed(1)+' cm','',((altTot/100).toFixed(2))+' m'],
-        ['Peso total empilhado',  (nStack*P).toFixed(1),'','kg'],
-        ['Perímetro da caixa',    perim.toFixed(0),'','cm'],
-      ];
-      document.getElementById('si-n').textContent=nStack+' caixas';
-      document.getElementById('si-alt').textContent=altTot.toFixed(1)+' cm';
-      document.getElementById('si-uso').textContent=fatoNome;
-      renderStack(nStack,C/10,A/10);
-      document.getElementById('stackCard').style.display='block';
-      document.getElementById('qfTxt').innerHTML='Valores <strong>estimados</strong> com base nas dimensões e material informados. Empilhamento calculado pela <strong>fórmula McKee simplificada</strong>. Para aplicações críticas, solicite ensaio BCT real.';
-    } else {
-      specs=[
-        ['Área da chapa',     (area*10000).toFixed(1)+' cm²','',''],
-        ['Peso por unidade',  (peso*1000).toFixed(1)+' g','',''],
-      ];
-      document.getElementById('stackCard').style.display='none';
-      document.getElementById('qfTxt').innerHTML='Informe o <strong>peso da caixa cheia</strong> para calcular o empilhamento máximo.';
-    }
-    specs.forEach(function(s){
-      var row=document.createElement('div'); row.className='spec-row';
-      row.innerHTML='<div class="sr-label">'+s[0]+'</div><div class="sr-val'+(s[2]?' '+s[2]:'')+'">'+s[1]+'</div>'+(s[3]?'<div class="sr-unit">'+s[3]+'</div>':'');
-      sg.appendChild(row);
-    });
+  /* ── Specs ── */
+  var sg = document.getElementById('specsGrid'); sg.innerHTML = '';
+  var specs = [];
 
-    renderBoxForm(C,L,A); renderBoxResult(C,L,A);
-    document.getElementById('resultBlock').classList.add('visible');
-    document.getElementById('resultBlock').scrollIntoView({behavior:'smooth',block:'start'});
+  if (tipo === 'lagosta') {
+    var cmp2 = COMP_LAG[ondaAtual]||0, cc2=C+L+A+20+cmp2, lc2=2*L+A+25+cmp2;
+    specs = [
+      ['Comprimento da chapa', cc2+' mm',                      '',       ''],
+      ['Largura da chapa',     lc2+' mm',                      '',       ''],
+      ['Área da chapa',        (area*10000).toFixed(1)+' cm²', '',       ''],
+      ['Peso por unidade',     (peso*1000).toFixed(1)+' g',    '',       ''],
+    ];
+    document.getElementById('stackCard').style.display = 'none';
+    document.getElementById('qfTxt').innerHTML =
+      'Valores <strong>estimados</strong>. O preço final pode variar conforme acabamento e condições comerciais.';
+  } else if (temEmp) {
+    specs = [
+      ['Resistência BCT',       bct.toFixed(1),            'orange', 'kgf (força de compressão)'],
+      ['Carga máx. suportada',  carga.toFixed(1),          '',       'kgf no fator de uso selecionado'],
+      ['Empilhamento máximo',   nStack+'',                 'green',  'caixas empilhadas'],
+      ['Altura total da pilha', altTot.toFixed(1)+' cm',   '',       (altTot/100).toFixed(2)+' m'],
+      ['Peso total empilhado',  (nStack*P).toFixed(1),     '',       'kg'],
+      ['Perímetro da caixa',    perim.toFixed(0),          '',       'cm'],
+    ];
+    document.getElementById('si-n').textContent   = nStack+' caixas';
+    document.getElementById('si-alt').textContent = altTot.toFixed(1)+' cm';
+    document.getElementById('si-uso').textContent = fatoNome;
+    renderStack(nStack, C/10, A/10);
+    document.getElementById('stackCard').style.display = 'block';
+    document.getElementById('qfTxt').innerHTML =
+      'Empilhamento calculado pela <strong>fórmula McKee simplificada</strong> · coluna ' +
+      p.col + ' kgf/cm · espessura ' + (ESP_CM[ondaAtual]*10).toFixed(1) + ' mm. Para aplicações críticas, solicite ensaio BCT real.';
+  } else {
+    specs = [
+      ['Área da chapa',    (area*10000).toFixed(1)+' cm²', '', ''],
+      ['Peso por unidade', (peso*1000).toFixed(1)+' g',    '', ''],
+    ];
+    document.getElementById('stackCard').style.display = 'none';
+    document.getElementById('qfTxt').innerHTML =
+      'Informe o <strong>peso da caixa cheia</strong> para calcular o empilhamento máximo.';
   }
 
-  function renderStack(n,comp,alt){
-    var el=document.getElementById('stackViz'); el.innerHTML='';
-    var max=Math.min(n,14), w=Math.max(50,Math.min(140,comp*0.55)), h=Math.max(8,Math.min(24,alt*0.55));
-    for(var i=0;i<max;i++){
-      var b=document.createElement('div');
-      var pct=i/Math.max(max-1,1);
-      var r=Math.round(199+(247-199)*pct),g=Math.round(106+(146-106)*pct);
-      b.style.cssText='width:'+w+'px;height:'+h+'px;background:rgb('+r+','+g+',0);border-radius:2px;border-top:1px solid rgba(255,255,255,0.25);border-bottom:2px solid rgba(0,0,0,0.15);display:flex;align-items:center;justify-content:center;font-family:Barlow Condensed,sans-serif;font-size:9px;font-weight:700;color:rgba(0,0,0,0.5);flex-shrink:0;';
-      if(i===max-1&&n>max) b.textContent='+'+(n-max+1)+' cx';
-      el.appendChild(b);
-    }
-    var lbl=document.createElement('div');
-    lbl.style.cssText='font-family:Barlow Condensed,sans-serif;font-size:10px;font-weight:700;color:#aaa;letter-spacing:0.08em;margin-top:6px;text-transform:uppercase;';
-    lbl.textContent=n===1?'1 caixa':n+' caixas'; el.appendChild(lbl);
-  }
+  specs.forEach(function(s) {
+    var row = document.createElement('div'); row.className = 'spec-row';
+    row.innerHTML =
+      '<div class="sr-label">'+s[0]+'</div>' +
+      '<div class="sr-val'+(s[2]?' '+s[2]:'')+'">'+s[1]+'</div>' +
+      (s[3] ? '<div class="sr-unit">'+s[3]+'</div>' : '');
+    sg.appendChild(row);
+  });
 
-  function renderBoxForm(C,L,A){
-    var sc=38/Math.max(C,L,A,1),sw=C*sc,sl=L*sc,sh=A*sc;
-    var ox=20,oy=90,dx=sl*0.55,dy=sl*0.32;
-    document.getElementById('ff').setAttribute('points',ox+','+oy+' '+(ox+sw)+','+oy+' '+(ox+sw)+','+(oy-sh)+' '+ox+','+(oy-sh));
-    document.getElementById('ft').setAttribute('points',ox+','+(oy-sh)+' '+(ox+sw)+','+(oy-sh)+' '+(ox+sw+dx)+','+(oy-sh-dy)+' '+(ox+dx)+','+(oy-sh-dy));
-    document.getElementById('fs').setAttribute('points',(ox+sw)+','+oy+' '+(ox+sw+dx)+','+(oy-dy)+' '+(ox+sw+dx)+','+(oy-sh-dy)+' '+(ox+sw)+','+(oy-sh));
-    document.getElementById('sombra').setAttribute('cx',ox+sw/2+dx/2);
-    document.getElementById('sombra').setAttribute('rx',(sw+dx)*0.42);
-    document.getElementById('lc').setAttribute('x',ox+sw/2); document.getElementById('lc').setAttribute('y',oy+12); document.getElementById('lc').textContent=C+'mm';
-    document.getElementById('ll').setAttribute('x',ox+sw+dx+4); document.getElementById('ll').setAttribute('y',oy-dy/2+3); document.getElementById('ll').textContent=L+'mm';
-    document.getElementById('la').setAttribute('x',ox-3); document.getElementById('la').setAttribute('y',oy-sh/2+3); document.getElementById('la').textContent=A+'mm';
-  }
+  renderBoxForm(C, L, A);
+  renderBoxResult(C, L, A);
+  document.getElementById('resultBlock').classList.add('visible');
+  document.getElementById('resultBlock').scrollIntoView({behavior:'smooth', block:'start'});
+}
 
-  function renderBoxResult(C,L,A){
-    var sc=28/Math.max(C,L,A,1),sw=C*sc,sl=L*sc,sh=A*sc;
-    var ox=14,oy=62,dx=sl*0.55,dy=sl*0.32;
-    document.getElementById('f2').setAttribute('points',ox+','+oy+' '+(ox+sw)+','+oy+' '+(ox+sw)+','+(oy-sh)+' '+ox+','+(oy-sh));
-    document.getElementById('t2').setAttribute('points',ox+','+(oy-sh)+' '+(ox+sw)+','+(oy-sh)+' '+(ox+sw+dx)+','+(oy-sh-dy)+' '+(ox+dx)+','+(oy-sh-dy));
-    document.getElementById('r2').setAttribute('points',(ox+sw)+','+oy+' '+(ox+sw+dx)+','+(oy-dy)+' '+(ox+sw+dx)+','+(oy-sh-dy)+' '+(ox+sw)+','+(oy-sh));
-    document.getElementById('s2').setAttribute('cx',ox+sw/2+dx/2);
-    document.getElementById('s2').setAttribute('rx',(sw+dx)*0.42);
+function renderStack(n, comp, alt) {
+  var el = document.getElementById('stackViz'); el.innerHTML = '';
+  var max=Math.min(n,14), w=Math.max(50,Math.min(140,comp*0.55)), h=Math.max(8,Math.min(24,alt*0.55));
+  for (var i=0; i<max; i++) {
+    var b = document.createElement('div');
+    var pct=i/Math.max(max-1,1), r=Math.round(199+(247-199)*pct), g=Math.round(106+(146-106)*pct);
+    b.style.cssText='width:'+w+'px;height:'+h+'px;background:rgb('+r+','+g+',0);border-radius:2px;border-top:1px solid rgba(255,255,255,0.25);border-bottom:2px solid rgba(0,0,0,0.15);display:flex;align-items:center;justify-content:center;font-family:Barlow Condensed,sans-serif;font-size:9px;font-weight:700;color:rgba(0,0,0,0.5);flex-shrink:0;';
+    if (i===max-1 && n>max) b.textContent='+'+(n-max+1)+' cx';
+    el.appendChild(b);
   }
+  var lbl=document.createElement('div');
+  lbl.style.cssText='font-family:Barlow Condensed,sans-serif;font-size:10px;font-weight:700;color:#aaa;letter-spacing:0.08em;margin-top:6px;text-transform:uppercase;';
+  lbl.textContent=n===1?'1 caixa':n+' caixas'; el.appendChild(lbl);
+}
 
-  renderBoxForm(280,180,90);
+function renderBoxForm(C,L,A) {
+  var sc=38/Math.max(C,L,A,1), sw=C*sc, sl=L*sc, sh=A*sc, ox=20, oy=90, dx=sl*0.55, dy=sl*0.32;
+  document.getElementById('ff').setAttribute('points',ox+','+oy+' '+(ox+sw)+','+oy+' '+(ox+sw)+','+(oy-sh)+' '+ox+','+(oy-sh));
+  document.getElementById('ft').setAttribute('points',ox+','+(oy-sh)+' '+(ox+sw)+','+(oy-sh)+' '+(ox+sw+dx)+','+(oy-sh-dy)+' '+(ox+dx)+','+(oy-sh-dy));
+  document.getElementById('fs').setAttribute('points',(ox+sw)+','+oy+' '+(ox+sw+dx)+','+(oy-dy)+' '+(ox+sw+dx)+','+(oy-sh-dy)+' '+(ox+sw)+','+(oy-sh));
+  document.getElementById('sombra').setAttribute('cx',ox+sw/2+dx/2); document.getElementById('sombra').setAttribute('rx',(sw+dx)*0.42);
+  document.getElementById('lc').setAttribute('x',ox+sw/2); document.getElementById('lc').setAttribute('y',oy+12); document.getElementById('lc').textContent=C+'mm';
+  document.getElementById('ll').setAttribute('x',ox+sw+dx+4); document.getElementById('ll').setAttribute('y',oy-dy/2+3); document.getElementById('ll').textContent=L+'mm';
+  document.getElementById('la').setAttribute('x',ox-3); document.getElementById('la').setAttribute('y',oy-sh/2+3); document.getElementById('la').textContent=A+'mm';
+}
+
+function renderBoxResult(C,L,A) {
+  var sc=28/Math.max(C,L,A,1), sw=C*sc, sl=L*sc, sh=A*sc, ox=14, oy=62, dx=sl*0.55, dy=sl*0.32;
+  document.getElementById('f2').setAttribute('points',ox+','+oy+' '+(ox+sw)+','+oy+' '+(ox+sw)+','+(oy-sh)+' '+ox+','+(oy-sh));
+  document.getElementById('t2').setAttribute('points',ox+','+(oy-sh)+' '+(ox+sw)+','+(oy-sh)+' '+(ox+sw+dx)+','+(oy-sh-dy)+' '+(ox+dx)+','+(oy-sh-dy));
+  document.getElementById('r2').setAttribute('points',(ox+sw)+','+oy+' '+(ox+sw+dx)+','+(oy-dy)+' '+(ox+sw+dx)+','+(oy-sh-dy)+' '+(ox+sw)+','+(oy-sh));
+  document.getElementById('s2').setAttribute('cx',ox+sw/2+dx/2); document.getElementById('s2').setAttribute('rx',(sw+dx)*0.42);
+}
+
+populateSelect();
+renderBoxForm(280, 180, 90);
 </script>
 </body>
 </html>
