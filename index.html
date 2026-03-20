@@ -8,53 +8,35 @@
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --orange: #F7921E;
-  --orange-dk: #C96A00;
-  --orange-lt: #FFF3E5;
-  --ink: #1A1A1A;
-  --ink2: #444;
-  --ink3: #888;
-  --line: #E4E4E4;
-  --line2: #F0F0F0;
-  --bg: #F7F7F5;
-  --white: #FFFFFF;
+  --orange: #F7921E; --orange-dk: #C96A00; --orange-lt: #FFF3E5;
+  --ink: #1A1A1A; --ink2: #444; --ink3: #888;
+  --line: #E4E4E4; --line2: #F0F0F0;
+  --bg: #F7F7F5; --white: #FFFFFF;
   --green: #1A9B5C;
-  --green-lt: #E8F7F0;
-  --red: #D94040;
-  --yellow: #E8A800;
-  --yellow-lt: #FFF8E0;
+  --yellow: #E8A800; --yellow-lt: #FFF8E0;
   --radius: 10px;
 }
 html, body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: var(--ink); min-height: 100vh; }
-
-/* ── LAYOUT ── */
 .wrap { max-width: 680px; margin: 0 auto; padding: 2rem 1rem 4rem; }
 
-/* ── HEADER ── */
 .page-header { margin-bottom: 2rem; }
-.page-header h1 {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 2rem; font-weight: 900; letter-spacing: 0.02em; text-transform: uppercase;
-  color: var(--ink); line-height: 1;
-}
+.header-line { width: 40px; height: 3px; background: var(--orange); border-radius: 2px; margin-bottom: 0.65rem; }
+.page-header h1 { font-family: 'Barlow Condensed', sans-serif; font-size: 2rem; font-weight: 900; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); line-height: 1; }
 .page-header h1 span { color: var(--orange); }
 .page-header p { font-size: 13px; color: var(--ink3); margin-top: 0.35rem; line-height: 1.6; }
-.header-line { width: 40px; height: 3px; background: var(--orange); border-radius: 2px; margin-bottom: 0.65rem; }
 
-/* ── FORM CARD ── */
-.form-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.75rem;
-  margin-bottom: 1.25rem;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
-}
-.section-label {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--orange); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;
-}
+/* ── SELETOR TIPO ── */
+.type-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.25rem; }
+.type-pill { background: var(--white); border: 2px solid var(--line); border-radius: var(--radius); padding: 1rem 1.25rem; cursor: pointer; transition: all 0.18s; display: flex; align-items: center; gap: 0.9rem; }
+.type-pill:hover { border-color: var(--orange-dk); }
+.type-pill.active { border-color: var(--orange); background: var(--orange-lt); }
+.tp-icon { font-size: 2rem; flex-shrink: 0; }
+.tp-name { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 800; text-transform: uppercase; color: var(--ink); line-height: 1; margin-bottom: 2px; }
+.tp-desc { font-size: 11px; color: var(--ink3); line-height: 1.4; }
+
+/* ── FORM ── */
+.form-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; margin-bottom: 1.25rem; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+.section-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--orange); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
 .section-label::after { content: ''; flex: 1; height: 1px; background: var(--line2); }
 
 .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.9rem; margin-bottom: 1.25rem; }
@@ -62,180 +44,90 @@ html, body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: v
 @media (max-width: 480px) { .g3 { grid-template-columns: 1fr 1fr; } .g2 { grid-template-columns: 1fr; } }
 
 .field { display: flex; flex-direction: column; gap: 5px; }
-.field label {
-  font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700;
-  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink2);
-}
+.field label { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink2); }
 .field small { font-size: 11px; color: var(--ink3); }
-.fr {
-  display: flex; align-items: center;
-  background: var(--bg); border: 1.5px solid var(--line); border-radius: 7px;
-  overflow: hidden; transition: border-color 0.18s;
-}
+.fr { display: flex; align-items: center; background: var(--bg); border: 1.5px solid var(--line); border-radius: 7px; overflow: hidden; transition: border-color 0.18s; }
 .fr:focus-within { border-color: var(--orange); background: #fff; }
-.fr input {
-  flex: 1; border: none; background: transparent;
-  font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700;
-  color: var(--ink); padding: 0.5rem 0.7rem; outline: none;
-  width: 100%; min-width: 0; -moz-appearance: textfield;
-}
+.fr input { flex: 1; border: none; background: transparent; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; color: var(--ink); padding: 0.5rem 0.7rem; outline: none; width: 100%; min-width: 0; -moz-appearance: textfield; }
 .fr input::-webkit-outer-spin-button, .fr input::-webkit-inner-spin-button { -webkit-appearance: none; }
 .fr input::placeholder { color: #C8C8C8; font-size: 18px; }
-.unit {
-  font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700;
-  color: var(--ink3); padding: 0 0.7rem 0 0; white-space: nowrap;
-}
-
+.unit { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; color: var(--ink3); padding: 0 0.7rem 0 0; white-space: nowrap; }
 .divider { border: none; border-top: 1px solid var(--line2); margin: 1.25rem 0; }
 
-/* material pills */
 .mat-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 1.25rem; }
 @media (max-width: 480px) { .mat-group { grid-template-columns: 1fr 1fr; } }
-.mat-pill {
-  background: var(--bg); border: 1.5px solid var(--line); border-radius: 7px;
-  padding: 11px 8px 9px; cursor: pointer; text-align: center; transition: all 0.18s;
-}
+.mat-pill { background: var(--bg); border: 1.5px solid var(--line); border-radius: 7px; padding: 11px 8px 9px; cursor: pointer; text-align: center; transition: all 0.18s; }
 .mat-pill:hover { border-color: var(--orange-dk); }
 .mat-pill.active { border-color: var(--orange); background: var(--orange-lt); }
 .mat-pill .mp-name { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 1px; }
 .mat-pill .mp-esp { font-size: 10px; color: var(--ink3); margin-bottom: 7px; }
-.mat-pill select {
-  width: 100%; background: var(--white); border: 1px solid var(--line); border-radius: 4px;
-  padding: 4px; font-size: 11px; font-family: 'DM Sans', sans-serif; color: var(--ink2); cursor: pointer; outline: none;
-}
+.mat-pill select { width: 100%; background: var(--white); border: 1px solid var(--line); border-radius: 4px; padding: 4px; font-size: 11px; font-family: 'DM Sans', sans-serif; color: var(--ink2); cursor: pointer; outline: none; }
 .mat-pill select:focus { border-color: var(--orange); }
 
-/* uso pills */
 .uso-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 1.25rem; }
 @media (max-width: 480px) { .uso-group { grid-template-columns: 1fr 1fr; } }
-.uso-pill {
-  background: var(--bg); border: 1.5px solid var(--line); border-radius: 7px;
-  padding: 10px 6px; cursor: pointer; text-align: center; transition: all 0.18s;
-}
+.uso-pill { background: var(--bg); border: 1.5px solid var(--line); border-radius: 7px; padding: 10px 6px; cursor: pointer; text-align: center; transition: all 0.18s; }
 .uso-pill:hover { border-color: var(--orange-dk); }
 .uso-pill.active { border-color: var(--orange); background: var(--orange-lt); }
 .uso-pill .up-icon { font-size: 20px; margin-bottom: 4px; }
 .uso-pill .up-name { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.04em; }
 .uso-pill .up-fator { font-size: 10px; color: var(--ink3); }
 
-/* tip */
-.tip {
-  background: var(--orange-lt); border: 1px solid #F5D4A8; border-left: 3px solid var(--orange);
-  border-radius: 0 6px 6px 0; padding: 0.65rem 0.9rem; margin-bottom: 1.1rem;
-  font-size: 12px; color: var(--ink2); line-height: 1.65;
-}
+.tip { background: var(--orange-lt); border: 1px solid #F5D4A8; border-left: 3px solid var(--orange); border-radius: 0 6px 6px 0; padding: 0.65rem 0.9rem; margin-bottom: 1.1rem; font-size: 12px; color: var(--ink2); line-height: 1.65; }
 .tip b { color: var(--orange-dk); }
 
-/* BTN */
-.btn {
-  width: 100%; background: linear-gradient(135deg, var(--orange-dk), var(--orange));
-  border: none; border-radius: 7px; padding: 0.85rem;
-  font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 800;
-  letter-spacing: 0.12em; text-transform: uppercase; color: #fff; cursor: pointer;
-  transition: opacity 0.15s; box-shadow: 0 2px 8px rgba(199,106,0,0.25);
-}
+.btn { width: 100%; background: linear-gradient(135deg, var(--orange-dk), var(--orange)); border: none; border-radius: 7px; padding: 0.85rem; font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; cursor: pointer; transition: opacity 0.15s; box-shadow: 0 2px 8px rgba(199,106,0,0.25); }
 .btn:hover { opacity: 0.9; }
-.btn:active { opacity: 0.8; }
-
-/* box viz */
 .viz { display: flex; justify-content: center; padding: 0.9rem 0 0.1rem; }
 
-/* ══════════════════════════════════
-   ORCAMENTO / RESULTADO
-══════════════════════════════════ */
+.section-stack.hidden { display: none; }
+
+/* ── RESULTADO ── */
 .result-block { display: none; }
 .result-block.visible { display: block; animation: fadeUp 0.35s ease; }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
 
-/* Quote header */
-.quote-header {
-  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 1.5rem 1.75rem 1.25rem; margin-bottom: 1px;
-  border-bottom-left-radius: 0; border-bottom-right-radius: 0;
-  display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
-}
-.quote-id { font-family: 'Barlow Condensed', sans-serif; }
-.quote-id .qi-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink3); font-weight: 700; }
-.quote-id .qi-num { font-size: 1.6rem; font-weight: 900; color: var(--ink); line-height: 1.1; }
-.quote-id .qi-date { font-size: 11px; color: var(--ink3); margin-top: 2px; }
-.quote-badge {
-  background: var(--orange-lt); border: 1px solid #F0C080; border-radius: 20px;
-  padding: 4px 14px; font-family: 'Barlow Condensed', sans-serif;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--orange-dk);
-  white-space: nowrap; align-self: flex-start;
-}
+.quote-header { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.75rem 1.25rem; margin-bottom: 1px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+.qi-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink3); font-weight: 700; }
+.qi-num { font-family: 'Barlow Condensed', sans-serif; font-size: 1.6rem; font-weight: 900; color: var(--ink); line-height: 1.1; }
+.qi-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 600; color: var(--orange-dk); margin-top: 2px; }
+.qi-date { font-size: 11px; color: var(--ink3); margin-top: 3px; }
+.quote-badge { background: var(--orange-lt); border: 1px solid #F0C080; border-radius: 20px; padding: 4px 14px; font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--orange-dk); white-space: nowrap; align-self: flex-start; }
 
-/* Price band */
-.price-band {
-  background: linear-gradient(135deg, var(--orange-dk), var(--orange));
-  padding: 1.5rem 1.75rem; display: flex; justify-content: space-between; align-items: center;
-  gap: 1rem; margin-bottom: 1px;
-}
-.price-main .pb-label { font-family: 'DM Sans', sans-serif; font-size: 11px; color: rgba(255,255,255,0.65); margin-bottom: 4px; letter-spacing: 0.05em; text-transform: uppercase; }
-.price-main .pb-val { font-family: 'Barlow Condensed', sans-serif; font-size: 3rem; font-weight: 900; color: #fff; line-height: 1; }
-.price-main .pb-sub { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 4px; }
-.price-box-viz svg { filter: drop-shadow(0 2px 8px rgba(0,0,0,0.2)); }
+.price-band { background: linear-gradient(135deg, var(--orange-dk), var(--orange)); padding: 1.5rem 1.75rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1px; }
+.pb-label { font-family: 'DM Sans', sans-serif; font-size: 11px; color: rgba(255,255,255,0.65); margin-bottom: 4px; letter-spacing: 0.05em; text-transform: uppercase; }
+.pb-val { font-family: 'Barlow Condensed', sans-serif; font-size: 3rem; font-weight: 900; color: #fff; line-height: 1; }
+.pb-sub { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 4px; }
 
-/* Order info */
-.order-info {
-  background: var(--white); border: 1px solid var(--line); border-top: none;
-  padding: 1.25rem 1.75rem; margin-bottom: 1px;
-  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;
-}
+.order-info { background: var(--white); border: 1px solid var(--line); border-top: none; padding: 1.25rem 1.75rem; margin-bottom: 1px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
 @media (max-width: 480px) { .order-info { grid-template-columns: 1fr 1fr; } }
-.oi { }
 .oi-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
 .oi-val { font-family: 'Barlow Condensed', sans-serif; font-size: 1.55rem; font-weight: 800; color: var(--ink); line-height: 1; }
 .oi-unit { font-size: 11px; color: var(--ink3); margin-top: 3px; }
 
-/* Specs section */
-.specs-card {
-  background: var(--white); border: 1px solid var(--line); border-top: none;
-  padding: 1.5rem 1.75rem; margin-bottom: 1px;
-}
+.specs-card { background: var(--white); border: 1px solid var(--line); border-top: none; padding: 1.5rem 1.75rem; margin-bottom: 1px; }
 .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
-.spec-row {
-  display: flex; flex-direction: column; padding: 0.75rem 0;
-  border-bottom: 1px solid var(--line2);
-}
+.spec-row { display: flex; flex-direction: column; padding: 0.75rem 0; border-bottom: 1px solid var(--line2); }
 .spec-row:nth-child(odd) { padding-right: 1rem; border-right: 1px solid var(--line2); }
 .spec-row:nth-child(even) { padding-left: 1rem; }
 .spec-row:nth-last-child(-n+2) { border-bottom: none; }
 .sr-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink3); margin-bottom: 3px; }
 .sr-val { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--ink); line-height: 1; }
-.sr-unit { font-size: 11px; color: var(--ink3); margin-top: 2px; }
 .sr-val.green { color: var(--green); }
 .sr-val.orange { color: var(--orange-dk); }
+.sr-unit { font-size: 11px; color: var(--ink3); margin-top: 2px; }
 
-/* Stack viz card */
-.stack-card {
-  background: var(--white); border: 1px solid var(--line); border-top: none;
-  padding: 1.25rem 1.75rem;
-}
+.stack-card { background: var(--white); border: 1px solid var(--line); border-top: none; padding: 1.25rem 1.75rem; }
 .stack-inner { display: flex; align-items: flex-end; gap: 2rem; }
 .stack-col { display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; }
 .stack-info { display: flex; flex-direction: column; gap: 0.75rem; justify-content: flex-end; padding-bottom: 0.5rem; }
-.si-item { }
 .si-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink3); }
 .si-val { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--ink); line-height: 1.1; }
 
-/* warn */
-.warn-box {
-  background: var(--yellow-lt); border: 1px solid #F0D080; border-left: 3px solid var(--yellow);
-  border-radius: 0 6px 6px 0; padding: 0.75rem 1rem; margin-bottom: 1rem;
-  font-size: 12px; color: #7A5800; line-height: 1.65; display: none;
-}
+.warn-box { background: var(--yellow-lt); border: 1px solid #F0D080; border-left: 3px solid var(--yellow); border-radius: 0 6px 6px 0; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 12px; color: #7A5800; line-height: 1.65; display: none; }
 .warn-box.visible { display: flex; gap: 0.7rem; align-items: flex-start; }
 
-/* nota footer */
-.quote-footer {
-  background: var(--white); border: 1px solid var(--line); border-top: none;
-  border-bottom-left-radius: var(--radius); border-bottom-right-radius: var(--radius);
-  padding: 1rem 1.75rem;
-  display: flex; align-items: flex-start; gap: 0.75rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-}
+.quote-footer { background: var(--white); border: 1px solid var(--line); border-top: none; border-bottom-left-radius: var(--radius); border-bottom-right-radius: var(--radius); padding: 1rem 1.75rem; display: flex; align-items: flex-start; gap: 0.75rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
 .qf-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
 .qf-txt { font-size: 12px; color: var(--ink3); line-height: 1.7; }
 .qf-txt strong { color: var(--ink2); }
@@ -247,7 +139,25 @@ html, body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: v
   <div class="page-header">
     <div class="header-line"></div>
     <h1>Simulador de <span>Embalagens</span></h1>
-    <p>Informe as dimensões da caixa para gerar um orçamento estimado com informações técnicas de resistência e empilhamento.</p>
+    <p>Selecione o tipo de caixa, informe as dimensões e gere um orçamento estimado.</p>
+  </div>
+
+  <!-- SELETOR -->
+  <div class="type-selector">
+    <div class="type-pill active" id="pill-comum" onclick="setTipo('comum')">
+      <div class="tp-icon">📦</div>
+      <div>
+        <div class="tp-name">Caixa Comum</div>
+        <div class="tp-desc">Tampa e fundo regulares</div>
+      </div>
+    </div>
+    <div class="type-pill" id="pill-lagosta" onclick="setTipo('lagosta')">
+      <div class="tp-icon">📫</div>
+      <div>
+        <div class="tp-name">Caixa Lagosta</div>
+        <div class="tp-desc">Tampa integrada · Sedex / e-commerce</div>
+      </div>
+    </div>
   </div>
 
   <!-- FORM -->
@@ -257,96 +167,73 @@ html, body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: v
       <div class="field">
         <label for="comp">Comprimento</label>
         <div class="fr"><input type="number" id="comp" placeholder="280" min="50" max="2000" step="5" /><span class="unit">mm</span></div>
-        <small>ex.: 280</small>
       </div>
       <div class="field">
         <label for="larg">Largura</label>
         <div class="fr"><input type="number" id="larg" placeholder="180" min="50" max="2000" step="5" /><span class="unit">mm</span></div>
-        <small>ex.: 180</small>
       </div>
       <div class="field">
         <label for="alt">Altura</label>
-        <div class="fr"><input type="number" id="alt" placeholder="90" min="30" max="2000" step="5" /><span class="unit">mm</span></div>
-        <small>ex.: 90</small>
+        <div class="fr"><input type="number" id="alt" placeholder="90" min="10" max="2000" step="5" /><span class="unit">mm</span></div>
       </div>
     </div>
 
     <div class="divider"></div>
     <div class="section-label">Material do papelão</div>
-
     <div class="tip"><b>Identifique a onda:</b>&nbsp; Onda B = 2,4–3,0 mm &nbsp;·&nbsp; Onda C = 3,5–4,1 mm &nbsp;·&nbsp; Onda BC = 5,7–6,3 mm</div>
-
-    <div class="mat-group" id="matGroup">
+    <div class="mat-group">
       <div class="mat-pill active" data-onda="B" data-ecm="6" onclick="selMat(this)">
-        <div class="mp-name">Onda B</div>
-        <div class="mp-esp">2,4 – 3,0 mm</div>
+        <div class="mp-name">Onda B</div><div class="mp-esp">2,4 – 3,0 mm</div>
         <select id="ecmB" onclick="event.stopPropagation()" onchange="syncECM('B',this.value)">
-          <option value="4">ECM 4 kgf/cm</option>
-          <option value="5">ECM 5 kgf/cm</option>
-          <option value="6" selected>ECM 6 kgf/cm</option>
-          <option value="7">ECM 7 kgf/cm</option>
-          <option value="8">ECM 8 kgf/cm</option>
+          <option value="4">ECM 4 kgf/cm</option><option value="5">ECM 5 kgf/cm</option>
+          <option value="6" selected>ECM 6 kgf/cm</option><option value="7">ECM 7 kgf/cm</option><option value="8">ECM 8 kgf/cm</option>
         </select>
       </div>
       <div class="mat-pill" data-onda="C" data-ecm="6" onclick="selMat(this)">
-        <div class="mp-name">Onda C</div>
-        <div class="mp-esp">3,5 – 4,1 mm</div>
+        <div class="mp-name">Onda C</div><div class="mp-esp">3,5 – 4,1 mm</div>
         <select id="ecmC" onclick="event.stopPropagation()" onchange="syncECM('C',this.value)">
-          <option value="4">ECM 4 kgf/cm</option>
-          <option value="5">ECM 5 kgf/cm</option>
-          <option value="6" selected>ECM 6 kgf/cm</option>
-          <option value="7">ECM 7 kgf/cm</option>
-          <option value="8">ECM 8 kgf/cm</option>
+          <option value="4">ECM 4 kgf/cm</option><option value="5">ECM 5 kgf/cm</option>
+          <option value="6" selected>ECM 6 kgf/cm</option><option value="7">ECM 7 kgf/cm</option><option value="8">ECM 8 kgf/cm</option>
         </select>
       </div>
       <div class="mat-pill" data-onda="BC" data-ecm="8" onclick="selMat(this)">
-        <div class="mp-name">Onda BC</div>
-        <div class="mp-esp">5,7 – 6,3 mm</div>
+        <div class="mp-name">Onda BC</div><div class="mp-esp">5,7 – 6,3 mm</div>
         <select id="ecmBC" onclick="event.stopPropagation()" onchange="syncECM('BC',this.value)">
-          <option value="6">ECM 6 kgf/cm</option>
-          <option value="7">ECM 7 kgf/cm</option>
-          <option value="8" selected>ECM 8 kgf/cm</option>
-          <option value="9">ECM 9 kgf/cm</option>
-          <option value="10">ECM 10 kgf/cm</option>
-          <option value="12">ECM 12 kgf/cm</option>
-          <option value="14">ECM 14 kgf/cm</option>
-          <option value="16">ECM 16 kgf/cm</option>
+          <option value="6">ECM 6 kgf/cm</option><option value="7">ECM 7 kgf/cm</option>
+          <option value="8" selected>ECM 8 kgf/cm</option><option value="9">ECM 9 kgf/cm</option>
+          <option value="10">ECM 10 kgf/cm</option><option value="12">ECM 12 kgf/cm</option>
+          <option value="14">ECM 14 kgf/cm</option><option value="16">ECM 16 kgf/cm</option>
         </select>
       </div>
     </div>
 
-    <div class="divider"></div>
-    <div class="section-label">Carga e empilhamento</div>
-
-    <div class="g2">
-      <div class="field">
-        <label for="peso">Peso da caixa cheia</label>
-        <div class="fr"><input type="number" id="peso" placeholder="ex.: 5" min="0.1" step="0.1" /><span class="unit">kg</span></div>
-        <small>peso máximo por caixa</small>
+    <!-- Empilhamento — só caixa comum -->
+    <div class="section-stack" id="sectionStack">
+      <div class="divider"></div>
+      <div class="section-label">Carga e empilhamento</div>
+      <div class="g2">
+        <div class="field">
+          <label for="peso">Peso da caixa cheia</label>
+          <div class="fr"><input type="number" id="peso" placeholder="ex.: 5" min="0.1" step="0.1" /><span class="unit">kg</span></div>
+          <small>peso máximo por caixa</small>
+        </div>
+        <div class="field">
+          <label for="altMax">Altura máxima (opcional)</label>
+          <div class="fr"><input type="number" id="altMax" placeholder="sem limite" min="1" /><span class="unit">cm</span></div>
+          <small>limite do armazém ou caminhão</small>
+        </div>
       </div>
-      <div class="field">
-        <label for="altMax">Altura máxima (opcional)</label>
-        <div class="fr"><input type="number" id="altMax" placeholder="sem limite" min="1" /><span class="unit">cm</span></div>
-        <small>limite do armazém ou caminhão</small>
-      </div>
-    </div>
-
-    <div class="section-label" style="margin-bottom:.75rem;">Condição de uso</div>
-    <div class="uso-group" id="usoGroup">
-      <div class="uso-pill active" data-fator="0.60" onclick="selUso(this)">
-        <div class="up-icon">🏪</div>
-        <div class="up-name">Mercado interno</div>
-        <div class="up-fator">fator 0,60</div>
-      </div>
-      <div class="uso-pill" data-fator="0.50" onclick="selUso(this)">
-        <div class="up-icon">🚢</div>
-        <div class="up-name">Mercado externo</div>
-        <div class="up-fator">fator 0,50</div>
-      </div>
-      <div class="uso-pill" data-fator="0.40" onclick="selUso(this)">
-        <div class="up-icon">❄️</div>
-        <div class="up-name">Frigoríficos</div>
-        <div class="up-fator">fator 0,40</div>
+      <div class="section-label" style="margin-bottom:.75rem;">Condição de uso</div>
+      <div class="uso-group">
+        <div class="uso-pill active" data-fator="0.60" onclick="selUso(this)">
+          <div class="up-icon">🏪</div><div class="up-name">Mercado interno</div><div class="up-fator">fator 0,60</div>
+        </div>
+        <div class="uso-pill" data-fator="0.50" onclick="selUso(this)">
+          <div class="up-icon">🚢</div><div class="up-name">Mercado externo</div><div class="up-fator">fator 0,50</div>
+        </div>
+        <div class="uso-pill" data-fator="0.40" onclick="selUso(this)">
+          <div class="up-icon">❄️</div><div class="up-name">Frigoríficos</div><div class="up-fator">fator 0,40</div>
+        </div>
       </div>
     </div>
 
@@ -361,305 +248,237 @@ html, body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: v
         <text id="la" font-family="Barlow Condensed" font-size="9" font-weight="700" fill="#C96A00" text-anchor="end"/>
       </svg>
     </div>
-
     <button class="btn" onclick="calcular()">▶&nbsp;&nbsp;Gerar Orçamento</button>
   </div>
 
   <!-- RESULTADO -->
   <div class="result-block" id="resultBlock">
+    <div class="warn-box" id="warnBox"><span>⚠️</span><span id="warnTxt"></span></div>
 
-    <div class="warn-box" id="warnBox">
-      <span>⚠️</span>
-      <span id="warnTxt"></span>
-    </div>
-
-    <!-- Quote header -->
     <div class="quote-header">
-      <div class="quote-id">
+      <div>
         <div class="qi-label">Orçamento estimado</div>
         <div class="qi-num" id="q-dims">—</div>
+        <div class="qi-sub" id="q-tipo">—</div>
         <div class="qi-date" id="q-date">—</div>
       </div>
       <div class="quote-badge">Simulação</div>
     </div>
 
-    <!-- Price band -->
     <div class="price-band">
-      <div class="price-main">
+      <div>
         <div class="pb-label">Preço por unidade</div>
         <div class="pb-val" id="r-unit">—</div>
         <div class="pb-sub">estimativa baseada nas dimensões informadas</div>
       </div>
-      <div class="price-box-viz">
-        <svg id="bsvg2" width="110" height="80" viewBox="0 0 110 80" fill="none">
-          <ellipse id="s2" cx="45" cy="73" rx="32" ry="4" fill="rgba(0,0,0,0.15)"/>
-          <polygon id="f2" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
-          <polygon id="t2" fill="rgba(255,255,255,0.35)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
-          <polygon id="r2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
-        </svg>
-      </div>
+      <svg id="bsvg2" width="110" height="80" viewBox="0 0 110 80" fill="none" style="filter:drop-shadow(0 2px 8px rgba(0,0,0,0.2));flex-shrink:0;">
+        <ellipse id="s2" cx="45" cy="73" rx="32" ry="4" fill="rgba(0,0,0,0.15)"/>
+        <polygon id="f2" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+        <polygon id="t2" fill="rgba(255,255,255,0.35)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+        <polygon id="r2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+      </svg>
     </div>
 
-    <!-- Order info -->
     <div class="order-info">
-      <div class="oi">
-        <div class="oi-label">Pedido mínimo</div>
-        <div class="oi-val" id="r-qtd">—</div>
-        <div class="oi-unit">unidades (≥ 300 kg)</div>
-      </div>
-      <div class="oi">
-        <div class="oi-label">Total do pedido mínimo</div>
-        <div class="oi-val" id="r-total">—</div>
-        <div class="oi-unit">valor estimado</div>
-      </div>
-      <div class="oi">
-        <div class="oi-label">Material</div>
-        <div class="oi-val" id="r-mat">—</div>
-        <div class="oi-unit" id="r-mat-sub">—</div>
-      </div>
+      <div><div class="oi-label">Pedido mínimo</div><div class="oi-val" id="r-qtd">—</div><div class="oi-unit">unidades (≥ 300 kg)</div></div>
+      <div><div class="oi-label">Total do pedido</div><div class="oi-val" id="r-total">—</div><div class="oi-unit">valor estimado</div></div>
+      <div><div class="oi-label">Material</div><div class="oi-val" id="r-mat">—</div><div class="oi-unit" id="r-mat-sub">—</div></div>
     </div>
 
-    <!-- Specs -->
     <div class="specs-card">
-      <div class="section-label" style="margin-bottom:1rem;">Características técnicas da caixa</div>
-      <div class="specs-grid">
-        <div class="spec-row">
-          <div class="sr-label">Resistência BCT</div>
-          <div class="sr-val orange" id="s-bct">—</div>
-          <div class="sr-unit">kgf (força de compressão)</div>
-        </div>
-        <div class="spec-row">
-          <div class="sr-label">Carga máxima suportada</div>
-          <div class="sr-val" id="s-carga">—</div>
-          <div class="sr-unit">kgf no fator de uso selecionado</div>
-        </div>
-        <div class="spec-row">
-          <div class="sr-label">Empilhamento máximo</div>
-          <div class="sr-val green" id="s-n">—</div>
-          <div class="sr-unit">caixas empilhadas</div>
-        </div>
-        <div class="spec-row">
-          <div class="sr-label">Altura total da pilha</div>
-          <div class="sr-val" id="s-alt">—</div>
-          <div class="sr-unit" id="s-altm">—</div>
-        </div>
-        <div class="spec-row">
-          <div class="sr-label">Peso total empilhado</div>
-          <div class="sr-val" id="s-pesototal">—</div>
-          <div class="sr-unit">kg</div>
-        </div>
-        <div class="spec-row">
-          <div class="sr-label">Perímetro da caixa</div>
-          <div class="sr-val" id="s-perim">—</div>
-          <div class="sr-unit">cm</div>
-        </div>
-      </div>
+      <div class="section-label" style="margin-bottom:1rem;">Características técnicas</div>
+      <div class="specs-grid" id="specsGrid"></div>
     </div>
 
-    <!-- Stack visualization -->
-    <div class="stack-card">
+    <div class="stack-card" id="stackCard" style="display:none;">
       <div class="section-label" style="margin-bottom:1rem;">Visualização do empilhamento</div>
       <div class="stack-inner">
         <div id="stackViz" class="stack-col" style="min-height:100px;"></div>
         <div class="stack-info">
-          <div class="si-item">
-            <div class="si-label">Caixas empilhadas</div>
-            <div class="si-val" id="si-n">—</div>
-          </div>
-          <div class="si-item">
-            <div class="si-label">Altura da pilha</div>
-            <div class="si-val" id="si-alt">—</div>
-          </div>
-          <div class="si-item">
-            <div class="si-label">Condição</div>
-            <div class="si-val" id="si-uso" style="font-size:1rem;">—</div>
-          </div>
+          <div><div class="si-label">Caixas empilhadas</div><div class="si-val" id="si-n">—</div></div>
+          <div><div class="si-label">Altura da pilha</div><div class="si-val" id="si-alt">—</div></div>
+          <div><div class="si-label">Condição</div><div class="si-val" id="si-uso" style="font-size:1rem;">—</div></div>
         </div>
       </div>
     </div>
 
-    <!-- Footer nota -->
     <div class="quote-footer">
       <div class="qf-icon">ℹ️</div>
-      <div class="qf-txt">
-        Valores <strong>estimados</strong> com base nas dimensões e material informados. O preço final pode variar conforme acabamento, quantidade e condições comerciais. Os dados de empilhamento seguem a <strong>fórmula McKee simplificada</strong> e podem variar conforme umidade e lote. Para aplicações críticas, solicite ensaio de compressão (BCT real).
-      </div>
+      <div class="qf-txt" id="qfTxt"></div>
     </div>
+  </div>
 
-  </div><!-- /result -->
-
-</div><!-- /wrap -->
-
+</div>
 <script>
-  var ESP = { B: 0.27, C: 0.38, BC: 0.60 };
-  var onda = 'B', ecm = 6, fator = 0.60, fatoNome = 'Mercado interno';
+  var PKG=12.36, GRAM=380, PEDMIN=300, MK=5;
+  var ESP={ B:0.27, C:0.38, BC:0.60 };
+  // Compensação caixa lagosta por onda (mm adicionados à chapa)
+  // Fórmula: chapa_comp = C+L+A+20+comp_onda | chapa_larg = 2L+A+25+comp_onda
+  var COMP_LAG={ B:0, C:4, BC:7 };
+  var onda='B', ecm=6, fator=0.60, fatoNome='Mercado interno', tipo='comum';
 
+  function setTipo(t) {
+    tipo=t;
+    document.getElementById('pill-comum').classList.toggle('active', t==='comum');
+    document.getElementById('pill-lagosta').classList.toggle('active', t==='lagosta');
+    document.getElementById('sectionStack').classList.toggle('hidden', t==='lagosta');
+    document.getElementById('resultBlock').classList.remove('visible');
+  }
   function selMat(el) {
     document.querySelectorAll('.mat-pill').forEach(function(e){ e.classList.remove('active'); });
-    el.classList.add('active');
-    onda = el.dataset.onda;
-    ecm = parseFloat(el.dataset.ecm);
+    el.classList.add('active'); onda=el.dataset.onda; ecm=parseFloat(el.dataset.ecm);
   }
-  function syncECM(o, v) {
-    var c = document.querySelector('[data-onda="'+o+'"]');
-    c.dataset.ecm = v;
-    if (onda === o) ecm = parseFloat(v);
+  function syncECM(o,v) {
+    document.querySelector('[data-onda="'+o+'"]').dataset.ecm=v;
+    if(onda===o) ecm=parseFloat(v);
   }
   function selUso(el) {
     document.querySelectorAll('.uso-pill').forEach(function(e){ e.classList.remove('active'); });
-    el.classList.add('active');
-    fator = parseFloat(el.dataset.fator);
-    fatoNome = el.querySelector('.up-name').textContent;
+    el.classList.add('active'); fator=parseFloat(el.dataset.fator);
+    fatoNome=el.querySelector('.up-name').textContent;
   }
-
-  function brl(v) { return 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function brl(v){ return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
 
   function calcular() {
-    var GRAM=380, PKG=12.36, MK=5, AC=30, RF=32, CP=10, PEDMIN=300;
-    var C  = parseFloat(document.getElementById('comp').value);
-    var L  = parseFloat(document.getElementById('larg').value);
-    var A  = parseFloat(document.getElementById('alt').value);
-    var P  = parseFloat(document.getElementById('peso').value);
-    var amv = document.getElementById('altMax').value;
-    var altMax = amv ? parseFloat(amv) : null;
+    var C=parseFloat(document.getElementById('comp').value);
+    var L=parseFloat(document.getElementById('larg').value);
+    var A=parseFloat(document.getElementById('alt').value);
+    if(!C||!L||!A||C<=0||L<=0||A<=0){ alert('Preencha comprimento, largura e altura.'); return; }
 
-    if (!C||!L||!A||C<=0||L<=0||A<=0) { alert('Preencha comprimento, largura e altura.'); return; }
+    var area, peso, preco, qtd, total;
 
-    /* ── Preço ── */
-    var Cc   = (C+L)*2 + AC + RF;
-    var Lc   = A + L + CP;
-    var area = (Cc * Lc) / 1000000;
-    var peso = area * (GRAM/1000);
-    var preco = peso * PKG * (1 + MK/100);
-    var qtd  = peso > 0 ? Math.floor(PEDMIN/peso) : 0;
-    var total = qtd * preco;
+    if(tipo==='lagosta') {
+      var cmp=COMP_LAG[onda];
+      var cc=C+L+A+20+cmp, lc=2*L+A+25+cmp;
+      area=(cc*lc)/1000000; peso=area*(GRAM/1000);
+      preco=peso*PKG; qtd=Math.floor(PEDMIN/peso); total=qtd*preco;
+    } else {
+      var Cc=(C+L)*2+30+32, Lc=A+L+10;
+      area=(Cc*Lc)/1000000; peso=area*(GRAM/1000);
+      preco=peso*PKG*(1+MK/100); qtd=Math.floor(PEDMIN/peso); total=qtd*preco;
+    }
 
-    /* ── Empilhamento ── */
-    var Ccm = C/10, Lcm = L/10, Acm = A/10;          // mm → cm
-    if (!P || P <= 0) { P = null; }
-    var bct = null, carga = null, nStack = null, altTot = null, lim = false, perim = null;
-    if (P) {
-      perim  = 2*(Ccm+Lcm);
-      bct    = 5.876 * ecm * Math.sqrt(ESP[onda] * perim);
-      carga  = bct * fator;
-      nStack = Math.floor(carga / P);
-      if (nStack < 1) nStack = 1;
-      var nSL = nStack;
-      altTot = nStack * Acm;
-      if (altMax && altTot > altMax) {
-        nStack = Math.floor(altMax / Acm);
-        if (nStack < 1) nStack = 1;
-        altTot = nStack * Acm;
-        lim = true;
-        var wt = document.getElementById('warnTxt');
-        wt.textContent = 'Empilhamento limitado pela altura máxima de '+altMax+' cm. Sem essa restrição o material suportaria '+nSL+' caixas.';
+    // Empilhamento só para caixa comum
+    var P=parseFloat(document.getElementById('peso').value);
+    var amv=document.getElementById('altMax').value;
+    var altMax=amv?parseFloat(amv):null;
+    var bct=null,carga=null,nStack=null,altTot=null,perim=null,nSL=null;
+
+    if(tipo==='comum'&&P&&P>0) {
+      var Ccm=C/10,Lcm=L/10,Acm=A/10;
+      perim=2*(Ccm+Lcm);
+      bct=5.876*ecm*Math.sqrt(ESP[onda]*perim);
+      carga=bct*fator;
+      nStack=Math.floor(carga/P); if(nStack<1)nStack=1; nSL=nStack;
+      altTot=nStack*Acm;
+      if(altMax&&altTot>altMax){
+        nStack=Math.floor(altMax/Acm); if(nStack<1)nStack=1;
+        altTot=nStack*Acm;
+        document.getElementById('warnTxt').textContent='Empilhamento limitado pela altura máxima de '+altMax+' cm. Sem essa restrição o material suportaria '+nSL+' caixas.';
         document.getElementById('warnBox').classList.add('visible');
-      } else {
-        document.getElementById('warnBox').classList.remove('visible');
-      }
+      } else { document.getElementById('warnBox').classList.remove('visible'); }
+    } else { document.getElementById('warnBox').classList.remove('visible'); }
+
+    // Header
+    document.getElementById('q-dims').textContent=C+'×'+L+'×'+A+' mm';
+    document.getElementById('q-tipo').textContent=tipo==='lagosta'?'Caixa Lagosta / Sedex':'Caixa Comum';
+    var now=new Date();
+    document.getElementById('q-date').textContent=now.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+
+    // Preço
+    document.getElementById('r-unit').textContent=brl(preco);
+    document.getElementById('r-qtd').textContent=qtd.toLocaleString('pt-BR');
+    document.getElementById('r-total').textContent=brl(total);
+    document.getElementById('r-mat').textContent='Onda '+onda;
+    document.getElementById('r-mat-sub').textContent=(ESP[onda]*10).toFixed(1)+' mm · ECM '+ecm+' kgf/cm';
+
+    // Specs
+    var sg=document.getElementById('specsGrid'); sg.innerHTML='';
+    var specs=[];
+    if(tipo==='lagosta'){
+      var cmp2=COMP_LAG[onda], cc2=C+L+A+20+cmp2, lc2=2*L+A+25+cmp2;
+      specs=[
+        ['Comprimento da chapa', cc2+' mm','',''],
+        ['Largura da chapa',     lc2+' mm','',''],
+        ['Área da chapa',        (area*10000).toFixed(1)+' cm²','',''],
+        ['Peso por unidade',     (peso*1000).toFixed(1)+' g','',''],
+      ];
+      document.getElementById('stackCard').style.display='none';
+      document.getElementById('qfTxt').innerHTML='Valores <strong>estimados</strong> com base nas dimensões informadas. O preço final pode variar conforme acabamento e condições comerciais.';
+    } else if(bct!==null){
+      specs=[
+        ['Resistência BCT',       bct.toFixed(1),'orange','kgf (força de compressão)'],
+        ['Carga máx. suportada',  carga.toFixed(1),'','kgf no fator de uso selecionado'],
+        ['Empilhamento máximo',   nStack+'','green','caixas empilhadas'],
+        ['Altura total da pilha', altTot.toFixed(1)+' cm','',((altTot/100).toFixed(2))+' m'],
+        ['Peso total empilhado',  (nStack*P).toFixed(1),'','kg'],
+        ['Perímetro da caixa',    perim.toFixed(0),'','cm'],
+      ];
+      document.getElementById('si-n').textContent=nStack+' caixas';
+      document.getElementById('si-alt').textContent=altTot.toFixed(1)+' cm';
+      document.getElementById('si-uso').textContent=fatoNome;
+      renderStack(nStack,C/10,A/10);
+      document.getElementById('stackCard').style.display='block';
+      document.getElementById('qfTxt').innerHTML='Valores <strong>estimados</strong> com base nas dimensões e material informados. Empilhamento calculado pela <strong>fórmula McKee simplificada</strong>. Para aplicações críticas, solicite ensaio BCT real.';
     } else {
-      document.getElementById('warnBox').classList.remove('visible');
+      specs=[
+        ['Área da chapa',     (area*10000).toFixed(1)+' cm²','',''],
+        ['Peso por unidade',  (peso*1000).toFixed(1)+' g','',''],
+      ];
+      document.getElementById('stackCard').style.display='none';
+      document.getElementById('qfTxt').innerHTML='Informe o <strong>peso da caixa cheia</strong> para calcular o empilhamento máximo.';
     }
+    specs.forEach(function(s){
+      var row=document.createElement('div'); row.className='spec-row';
+      row.innerHTML='<div class="sr-label">'+s[0]+'</div><div class="sr-val'+(s[2]?' '+s[2]:'')+'">'+s[1]+'</div>'+(s[3]?'<div class="sr-unit">'+s[3]+'</div>':'');
+      sg.appendChild(row);
+    });
 
-    /* ── Quote header ── */
-    document.getElementById('q-dims').textContent = C+'×'+L+'×'+A+' mm';
-    var now = new Date();
-    document.getElementById('q-date').textContent = now.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
-
-    /* ── Price ── */
-    document.getElementById('r-unit').textContent = brl(preco);
-    document.getElementById('r-qtd').textContent  = qtd.toLocaleString('pt-BR');
-    document.getElementById('r-total').textContent = brl(total);
-    document.getElementById('r-mat').textContent   = 'Onda '+onda;
-    document.getElementById('r-mat-sub').textContent = ESP[onda]*10+' mm · ECM '+ecm+' kgf/cm';
-
-    /* ── Specs ── */
-    if (bct !== null) {
-      document.getElementById('s-bct').textContent    = bct.toFixed(1);
-      document.getElementById('s-carga').textContent  = carga.toFixed(1);
-      document.getElementById('s-n').textContent      = nStack;
-      document.getElementById('s-alt').textContent    = altTot.toFixed(1)+' cm';
-      document.getElementById('s-altm').textContent   = (altTot/100).toFixed(2)+' m';
-      document.getElementById('s-pesototal').textContent = (nStack*P).toFixed(1);
-      document.getElementById('s-perim').textContent  = perim.toFixed(0);
-      document.getElementById('si-n').textContent     = nStack+' caixas';
-      document.getElementById('si-alt').textContent   = altTot.toFixed(1)+' cm';
-      document.getElementById('si-uso').textContent   = fatoNome;
-      renderStack(nStack, Ccm, Acm);
-    } else {
-      ['s-bct','s-carga','s-n','s-alt','s-pesototal','s-perim','si-n','si-alt'].forEach(function(id){
-        document.getElementById(id).textContent = '—';
-      });
-      document.getElementById('s-altm').textContent = '';
-      document.getElementById('si-uso').textContent = fatoNome;
-      document.getElementById('stackViz').innerHTML = '<div style="font-size:12px;color:#aaa;padding:1rem 0;">Informe o peso da caixa para calcular empilhamento.</div>';
-    }
-
-    /* ── Visuals ── */
-    renderBoxForm(C, L, A);
-    renderBoxResult(C, L, A);
-
+    renderBoxForm(C,L,A); renderBoxResult(C,L,A);
     document.getElementById('resultBlock').classList.add('visible');
-    document.getElementById('resultBlock').scrollIntoView({ behavior:'smooth', block:'start' });
+    document.getElementById('resultBlock').scrollIntoView({behavior:'smooth',block:'start'});
   }
 
-  function renderBoxForm(C, L, A) {
-    var sc=38/Math.max(C,L,A,1), sw=C*sc, sl=L*sc, sh=A*sc;
-    var ox=20, oy=90, dx=sl*0.55, dy=sl*0.32;
-    document.getElementById('ff').setAttribute('points', ox+','+oy+' '+(ox+sw)+','+oy+' '+(ox+sw)+','+(oy-sh)+' '+ox+','+(oy-sh));
-    document.getElementById('ft').setAttribute('points', ox+','+(oy-sh)+' '+(ox+sw)+','+(oy-sh)+' '+(ox+sw+dx)+','+(oy-sh-dy)+' '+(ox+dx)+','+(oy-sh-dy));
-    document.getElementById('fs').setAttribute('points', (ox+sw)+','+oy+' '+(ox+sw+dx)+','+(oy-dy)+' '+(ox+sw+dx)+','+(oy-sh-dy)+' '+(ox+sw)+','+(oy-sh));
-    document.getElementById('sombra').setAttribute('cx', ox+sw/2+dx/2);
-    document.getElementById('sombra').setAttribute('rx', (sw+dx)*0.42);
+  function renderStack(n,comp,alt){
+    var el=document.getElementById('stackViz'); el.innerHTML='';
+    var max=Math.min(n,14), w=Math.max(50,Math.min(140,comp*0.55)), h=Math.max(8,Math.min(24,alt*0.55));
+    for(var i=0;i<max;i++){
+      var b=document.createElement('div');
+      var pct=i/Math.max(max-1,1);
+      var r=Math.round(199+(247-199)*pct),g=Math.round(106+(146-106)*pct);
+      b.style.cssText='width:'+w+'px;height:'+h+'px;background:rgb('+r+','+g+',0);border-radius:2px;border-top:1px solid rgba(255,255,255,0.25);border-bottom:2px solid rgba(0,0,0,0.15);display:flex;align-items:center;justify-content:center;font-family:Barlow Condensed,sans-serif;font-size:9px;font-weight:700;color:rgba(0,0,0,0.5);flex-shrink:0;';
+      if(i===max-1&&n>max) b.textContent='+'+(n-max+1)+' cx';
+      el.appendChild(b);
+    }
+    var lbl=document.createElement('div');
+    lbl.style.cssText='font-family:Barlow Condensed,sans-serif;font-size:10px;font-weight:700;color:#aaa;letter-spacing:0.08em;margin-top:6px;text-transform:uppercase;';
+    lbl.textContent=n===1?'1 caixa':n+' caixas'; el.appendChild(lbl);
+  }
+
+  function renderBoxForm(C,L,A){
+    var sc=38/Math.max(C,L,A,1),sw=C*sc,sl=L*sc,sh=A*sc;
+    var ox=20,oy=90,dx=sl*0.55,dy=sl*0.32;
+    document.getElementById('ff').setAttribute('points',ox+','+oy+' '+(ox+sw)+','+oy+' '+(ox+sw)+','+(oy-sh)+' '+ox+','+(oy-sh));
+    document.getElementById('ft').setAttribute('points',ox+','+(oy-sh)+' '+(ox+sw)+','+(oy-sh)+' '+(ox+sw+dx)+','+(oy-sh-dy)+' '+(ox+dx)+','+(oy-sh-dy));
+    document.getElementById('fs').setAttribute('points',(ox+sw)+','+oy+' '+(ox+sw+dx)+','+(oy-dy)+' '+(ox+sw+dx)+','+(oy-sh-dy)+' '+(ox+sw)+','+(oy-sh));
+    document.getElementById('sombra').setAttribute('cx',ox+sw/2+dx/2);
+    document.getElementById('sombra').setAttribute('rx',(sw+dx)*0.42);
     document.getElementById('lc').setAttribute('x',ox+sw/2); document.getElementById('lc').setAttribute('y',oy+12); document.getElementById('lc').textContent=C+'mm';
     document.getElementById('ll').setAttribute('x',ox+sw+dx+4); document.getElementById('ll').setAttribute('y',oy-dy/2+3); document.getElementById('ll').textContent=L+'mm';
     document.getElementById('la').setAttribute('x',ox-3); document.getElementById('la').setAttribute('y',oy-sh/2+3); document.getElementById('la').textContent=A+'mm';
   }
 
-  function renderBoxResult(C, L, A) {
-    var sc=28/Math.max(C,L,A,1), sw=C*sc, sl=L*sc, sh=A*sc;
-    var ox=14, oy=62, dx=sl*0.55, dy=sl*0.32;
-    document.getElementById('f2').setAttribute('points', ox+','+oy+' '+(ox+sw)+','+oy+' '+(ox+sw)+','+(oy-sh)+' '+ox+','+(oy-sh));
-    document.getElementById('t2').setAttribute('points', ox+','+(oy-sh)+' '+(ox+sw)+','+(oy-sh)+' '+(ox+sw+dx)+','+(oy-sh-dy)+' '+(ox+dx)+','+(oy-sh-dy));
-    document.getElementById('r2').setAttribute('points', (ox+sw)+','+oy+' '+(ox+sw+dx)+','+(oy-dy)+' '+(ox+sw+dx)+','+(oy-sh-dy)+' '+(ox+sw)+','+(oy-sh));
-    document.getElementById('s2').setAttribute('cx', ox+sw/2+dx/2);
-    document.getElementById('s2').setAttribute('rx', (sw+dx)*0.42);
+  function renderBoxResult(C,L,A){
+    var sc=28/Math.max(C,L,A,1),sw=C*sc,sl=L*sc,sh=A*sc;
+    var ox=14,oy=62,dx=sl*0.55,dy=sl*0.32;
+    document.getElementById('f2').setAttribute('points',ox+','+oy+' '+(ox+sw)+','+oy+' '+(ox+sw)+','+(oy-sh)+' '+ox+','+(oy-sh));
+    document.getElementById('t2').setAttribute('points',ox+','+(oy-sh)+' '+(ox+sw)+','+(oy-sh)+' '+(ox+sw+dx)+','+(oy-sh-dy)+' '+(ox+dx)+','+(oy-sh-dy));
+    document.getElementById('r2').setAttribute('points',(ox+sw)+','+oy+' '+(ox+sw+dx)+','+(oy-dy)+' '+(ox+sw+dx)+','+(oy-sh-dy)+' '+(ox+sw)+','+(oy-sh));
+    document.getElementById('s2').setAttribute('cx',ox+sw/2+dx/2);
+    document.getElementById('s2').setAttribute('rx',(sw+dx)*0.42);
   }
 
-  function renderStack(n, comp, alt) {
-    var el = document.getElementById('stackViz');
-    el.innerHTML = '';
-    var max = Math.min(n, 14);
-    var sc  = 0.55;
-    var w   = Math.max(50, Math.min(140, comp * sc));
-    var h   = Math.max(8, Math.min(24, alt * sc));
-    for (var i = 0; i < max; i++) {
-      var b = document.createElement('div');
-      var isTop = (i === max - 1);
-      var pct   = (i / Math.max(max-1,1));
-      var r     = Math.round(199 + (247-199)*pct);
-      var g     = Math.round(106 + (146-106)*pct);
-      var bl    = Math.round(0);
-      b.style.cssText =
-        'width:'+w+'px;height:'+h+'px;' +
-        'background:rgb('+r+','+g+','+bl+');' +
-        'border-radius:2px;' +
-        'border-top:1px solid rgba(255,255,255,0.25);' +
-        'border-bottom:2px solid rgba(0,0,0,0.15);' +
-        'display:flex;align-items:center;justify-content:center;' +
-        'font-family:Barlow Condensed,sans-serif;font-size:9px;font-weight:700;color:rgba(0,0,0,0.5);' +
-        'flex-shrink:0;';
-      if (isTop && n > max) b.textContent = '+'+(n - max + 1)+' cx';
-      el.appendChild(b);
-    }
-    var lbl = document.createElement('div');
-    lbl.style.cssText = 'font-family:Barlow Condensed,sans-serif;font-size:10px;font-weight:700;color:#aaa;letter-spacing:0.08em;margin-top:6px;text-transform:uppercase;';
-    lbl.textContent = n === 1 ? '1 caixa' : n+' caixas';
-    el.appendChild(lbl);
-  }
-
-  /* render box on load with defaults */
-  renderBoxForm(280, 180, 90);
+  renderBoxForm(280,180,90);
 </script>
 </body>
 </html>
