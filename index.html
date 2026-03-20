@@ -362,6 +362,10 @@ var ESP_CM = { B:0.27, C:0.38, BB:0.60 };
 /* Compensação chapa lagosta por onda (mm) */
 var COMP_LAG = { B:0, C:4, BB:7 };
 
+/* Compensação caixa comum por onda (mm) */
+var COMP_COM_C = { B:0, C:8,  BB:16 }; // comprimento
+var COMP_COM_L = { B:0, C:3,  BB:8  }; // largura
+
 var PEDMIN = 300, MK = 5;
 var ondaAtual = 'B', prodAtual = null;
 var fator = 0.60, fatoNome = 'Mercado interno', tipo = 'comum';
@@ -437,7 +441,8 @@ function calcular() {
     var cc = C + L + A + 20 + cmp, lc = 2*L + A + 25 + cmp;
     area = (cc * lc) / 1000000;
   } else {
-    var Cc = (C+L)*2 + 30 + 32, Lc = A + L + 10;
+    var Cc = (C+L)*2 + 30 + 32 + COMP_COM_C[ondaAtual];
+    var Lc = A + L + 10 + COMP_COM_L[ondaAtual];
     area = (Cc * Lc) / 1000000;
   }
 
